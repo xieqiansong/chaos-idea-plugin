@@ -76,6 +76,13 @@
                     text="SwitchFileSeparator" description="Switch file separator"/>
             <add-to-group group-id="EditorPopupMenu" anchor="first"/>
         </group>
+
+        <action id="Custom.JumpToFile" class="lan.confusion.idea.plugin.JumpToFileAction"
+                text="Jump to Mapped File"
+                description="Jump to a file defined in .idea/file_mapping.yaml">
+            <add-to-group group-id="CustomGroup" anchor="first"/>
+            <add-to-group group-id="EditorTabPopupMenu" anchor="last"/>
+        </action>
     </actions>
 
 

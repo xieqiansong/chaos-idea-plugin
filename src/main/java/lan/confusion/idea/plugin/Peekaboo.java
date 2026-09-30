@@ -1,6 +1,5 @@
 package lan.confusion.idea.plugin;
 
-import cn.hutool.core.util.StrUtil;
 import com.intellij.openapi.editor.Editor;
 import com.intellij.openapi.ui.popup.Balloon;
 import com.intellij.openapi.ui.popup.JBPopupFactory;
@@ -85,9 +84,9 @@ public class Peekaboo implements VimExtension {
 
         private void showPopup(VimEditor vimEditor) {
             StringBuilder html = new StringBuilder();
-            html.append(StrUtil.format("""
+            html.append(String.format("""
                     <html>
-                    <body style='margin: 3px; width: 100%%;  color: {};'>
+                    <body style='margin: 3px; width: 100%%;  color: %s;'>
                     <div style='font-family: monospace; min-width: 600px;'>
                     """, Colors.TEXT));
             html.append("<div style='margin-bottom: 15px;'>");
@@ -101,7 +100,7 @@ public class Peekaboo implements VimExtension {
                 Optional.ofNullable(VimPlugin.getRegister().getRegister(reg.charAt(0)))
                         .ifPresent(r -> {
                             String content = getRegisterText(r);
-                            if (StrUtil.isNotBlank(content)) {
+                            if (!content.isBlank()) {
                                 appendRegister(html, reg, content);
                             }
                         });
@@ -152,8 +151,8 @@ public class Peekaboo implements VimExtension {
         }
 
         private String formatRegisterContent(String content) {
-            if (StrUtil.isBlank(content)) {
-                return StrUtil.EMPTY;
+            if (content == null || content.isBlank()) {
+                return "";
             }
             String formatted = content.replace("\n", "⏎").replace("<", "&lt;").replace(">", "&gt;");
             return formatted.length() > 70 ? formatted.substring(0, 70) + "..." : formatted;

@@ -21,7 +21,6 @@ repositories {
 dependencies {
     compileOnly("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
 
-    implementation("cn.hutool:hutool-all:5.8.40")
     testImplementation("junit:junit:4.13.2")
     compileOnly("org.projectlombok:lombok:1.18.36")
     annotationProcessor("org.projectlombok:lombok:1.18.36")

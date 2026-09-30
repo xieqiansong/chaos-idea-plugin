@@ -1,6 +1,5 @@
 package lan.confusion.idea.plugin;
 
-import cn.hutool.core.util.StrUtil;
 import com.intellij.openapi.project.Project;
 import com.maddyhome.idea.vim.VimPlugin;
 import lombok.AllArgsConstructor;
@@ -40,7 +39,7 @@ public class CustomToolWindow {
         Iterator<RegisterDesc> iterator = VimPlugin.getRegister().getRegisters()
                 .stream()
                 .filter(Objects::nonNull)
-                .filter(reg -> StrUtil.isNotBlank(reg.getText()))
+                .filter(reg -> !reg.getText().isBlank())
                 .map(o -> new RegisterDesc(String.valueOf(o.getName()), o.getText()))
                 .iterator();
 
@@ -54,9 +53,10 @@ public class CustomToolWindow {
                 if (i > 0) cleanedText.append("⏎");
                 cleanedText.append(lines[i].trim());
             }
-            panel.add(new JLabel(StrUtil.format(
-                    "<html><div style='width: 100%;'>\"<span style='color: red;'>{}</span>  {}</div></html>",
-                    reg.getName(), cleanedText.toString())));
+            String html = """
+                    <html><div style='width: 100%;'>"<span style='color: red;'>%s</span>  %s</div></html>
+                    """;
+            panel.add(new JLabel(String.format(html, reg.getName(), cleanedText)));
         });
         panel.add(new JSeparator());
 
