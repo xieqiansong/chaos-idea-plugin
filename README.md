@@ -15,7 +15,6 @@
   - 发送选中文本到终端（`Send to Terminal`）
   - 导出终端全部输出到 `$CUSTOM_HOME/terminal-out/*.log`（持续刷新）
 - **IdeaVim 扩展**（按 `.ideavimrc` 中 `set ...` 启用）
-  - `set easymotion`
   - `set which-key`
   - `set quickscope`
   - function-text-obj 文本对象
@@ -23,7 +22,7 @@
 ## 依赖
 
 - IDEA 2024.3.6（Community），JDK 17
-- IdeaVim、AceJump、JetBrains Terminal
+- IdeaVim、JetBrains Terminal
 
 ## 许可证与参考来源
 
@@ -33,7 +32,6 @@
 
 | 组件             | 许可证         | 来源 / 参考                                                          |
 |------------------|----------------|----------------------------------------------------------------------|
-| EasyMotion       | GPL-3.0-or-later | <https://github.com/AlexPl292/IdeaVim-EasyMotion>                 |
 | Which-Key        | GPL-3.0        | <https://github.com/TheBlob42/idea-which-key>                        |
 | QuickScope       | 本地重构（参考 MIT） | 本地 Java 重写（`QuickScopeExtension`），功能思路参考 <https://github.com/unblevable/quick-scope>（MIT），不含第三方源码 |
 | FunctionTextObj | MIT | Copyright (c) 2024 Julien Phalip，<https://github.com/jphalip/ideavim-functiontextobj> |

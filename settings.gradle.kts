@@ -7,4 +7,4 @@ pluginManagement {
 
 rootProject.name = "chaos-idea-plugin"
 
-include("IdeaVIM", "AceJump")
+include("IdeaVIM")

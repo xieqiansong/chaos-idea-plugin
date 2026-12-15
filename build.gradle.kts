@@ -25,11 +25,10 @@ dependencies {
     compileOnly("org.projectlombok:lombok:1.18.36")
     annotationProcessor("org.projectlombok:lombok:1.18.36")
     intellijPlatform {
-//        local("D:\\opt\\ideaIU-2024.3.6")
+//        local("D:\\opt\\idea-2025.3.4.1.win")
 
         create("IC", "2024.3.6")
 
-        plugins("AceJump:3.8.22")
         plugins("IdeaVIM:2.18.1")
 
         pluginVerifier()
